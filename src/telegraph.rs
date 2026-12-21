@@ -253,7 +253,7 @@ pub fn html_to_nodes(input: &str) -> Vec<Value> {
 
 fn find_body(handle: &Handle) -> Option<Handle> {
     if let NodeData::Element { name, .. } = &handle.data {
-        if name.local.as_ref() == "body" {
+        if &*name.local == "body" {
             return Some(handle.clone());
         }
     }
